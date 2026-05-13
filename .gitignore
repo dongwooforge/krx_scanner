@@ -1,0 +1,22 @@
+data/*.csv
+.env
+my_private_logic
+my_private_logic.txt
+# 데이터 폴더 제외 (용량 및 개인정보 방지)
+data_kr/
+data/
+
+# 파이썬 캐시 및 가상환경
+__pycache__/
+*.pyc
+.venv/
+env/
+
+# 에디터 설정
+.vscode/
+.idea/
+
+# 기타
+*.log
+ticker_list_kr.txt
+ticker_list_kr
