@@ -7,7 +7,7 @@ def apply_kr_strategy(df):
     한국 주식용 외부 로직 파일을 읽어서 실행하는 엔진
     """
     # 한국용 로직 파일명을 별도로 관리하는 것이 좋습니다.
-    logic_file = "my_private_logic_kr.txt" 
+    logic_file = "my_private_logic.txt" 
     
     if not os.path.exists(logic_file):
         return df

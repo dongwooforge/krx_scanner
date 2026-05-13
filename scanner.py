@@ -59,18 +59,18 @@ def scan_tickers_kr(ticker_list):
     return signals
 
 def generate_report_kr(signals):
-    """
-    국내 주식 포맷에 맞춘 최종 Selection Report 생성
-    """
-    header = "Selection Report: KR Quantitative Strategy Analysis"
-    print("\n" + header.center(70, "="))
+    print("\n" + "Selection Report: KR Quantitative Strategy Analysis".center(70, "="))
     
     for s in signals:
         ticker = s['ticker']
+        name = s.get('name', '알 수 없음') # 바인딩된 이름 사용
         price = s['price']
         
-        print(f"▶ [{ticker}] 현 시점 기준 매수 시그널이 식별되었습니다.")
-        print(f"   - 현재가: {int(price):,}원") # 원화 콤마 표기
+        # 출력 양식에 종목명 추가
+        print(f"▶ [{name} ({ticker})] 현 시점 기준 매수 시그널이 식별되었습니다.")
+        print(f"   - 현재가: {int(price):,}원")
+        # ... (이하 동일)
+        
         
         if s.get('has_opt'):
             tp = s['tp']
@@ -94,7 +94,7 @@ def generate_report_kr(signals):
 if __name__ == "__main__":
     # 테스트 실행 로직
     from update_ticker import load_ticker_list # 티커 리스트 불러오기 함수가 있다면
-    # ticker_list = load_ticker_list()
-    # signals = scan_tickers_kr(ticker_list)
-    # generate_report_kr(signals)
+    ticker_list = load_ticker_list()
+    signals = scan_tickers_kr(ticker_list)
+    generate_report_kr(signals)
     pass
